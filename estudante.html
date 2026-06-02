@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS — Portal do Estudante</title>
+  <link rel="stylesheet" href="css/estudante.css">
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <!-- Logo da Plataforma -->
+    <a href="#" class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <line x1="12" y1="6" x2="12" y2="13"/>
+          <line x1="9" y1="10" x2="15" y2="10"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">NEXUS</div>
+        <div class="logo-sub">Submissões</div>
+      </div>
+    </a>
+
+
+
+    <!-- Links de Navegação Principal -->
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-section="nova-submissao">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        Nova Submissão
+      </button>
+      <button class="nav-item" data-section="historico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Histórico
+      </button>
+      <button class="nav-item" data-section="templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        Templates
+      </button>
+    </nav>
+
+    <!-- Rodapé do Menu -->
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+  <!-- Esta é a área central onde a interface dinâmica da página é renderizada. -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <span class="top-bar-title">PORTAL DO ESTUDANTE</span>
+      <div class="user-info">
+        <div class="user-details">
+          <div class="user-name">Maria Silva</div>
+          <div class="user-meta">202310123 · UFLA</div>
+        </div>
+        <div class="user-avatar purple">MS</div>
+      </div>
+    </header>
+
+    <!-- =============================================
+         SECTION 0 — Dashboard (DEFAULT ACTIVE)
+         ============================================= -->
+    <div id="dashboard" class="section active">
+      <div class="content-area">
+        
+        <div class="dashboard-header-row">
+          <div class="dashboard-header-text">
+            <div class="page-overline" style="color: var(--green-600); font-weight: var(--fw-black);">VISÃO GERAL</div>
+            <h1 class="page-title" id="dashboard-welcome-name">Olá, Maria.</h1>
+            <p class="page-description">Acompanhe suas submissões e gerencie seus trabalhos científicos.</p>
+          </div>
+          <button class="btn btn-primary" id="btn-nova-submissao-dash" style="background: var(--nexus-verde); border-color: var(--nexus-verde);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            NOVA SUBMISSÃO
+          </button>
+        </div>
+
+        <!-- Grade de Cartões do Painel Principal -->
+          <!-- Fornece um resumo visual do status das submissões do estudante. -->
+        <div class="dashboard-stats-grid">
+          <div class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">SUBMISSÕES ATIVAS</span>
+              <div class="stat-card-icon" style="background: var(--green-50); color: var(--green-600);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+            </div>
+            <div class="stat-card-value" style="color: var(--green-600);" id="dash-count-ativas">0</div>
+          </div>
+          
+          <div class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">EM AVALIAÇÃO</span>
+              <div class="stat-card-icon" style="background: var(--blue-50); color: var(--blue-600);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            </div>
+            <div class="stat-card-value" style="color: var(--blue-700);" id="dash-count-avaliacao">0</div>
+          </div>
+
+          <div class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">APROVADAS</span>
+              <div class="stat-card-icon" style="background: var(--green-50); color: var(--green-600);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+            </div>
+            <div class="stat-card-value" style="color: var(--nexus-verde-claro);" id="dash-count-aprovadas">0</div>
+          </div>
+
+          <div class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">PRÓXIMO PRAZO</span>
+              <div class="stat-card-icon" style="background: var(--blue-50); color: var(--blue-600);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            </div>
+            <div class="stat-card-value" style="color: var(--blue-800);" id="dash-proximo-prazo">-</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Submissions List -->
+        <div class="dashboard-list-section">
+          <div class="dashboard-list-header">
+            <h2>Submissões Ativas</h2>
+            <a href="#" class="btn-link-historico" id="btn-ver-historico-completo">VER HISTÓRICO COMPLETO</a>
+          </div>
+          <div id="dashboard-active-submissions">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================
+         SECTION 1 — Nova Submissão
+         ============================================= -->
+    <div id="nova-submissao" class="section">
+      <div class="content-area">
+
+        <!-- Back Link -->
+        <a href="#" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Voltar
+        </a>
+
+        <!-- Cabeçalho da Página -->
+        <div class="page-header">
+          <div class="page-overline">Nova Submissão</div>
+          <h1 class="page-title">Submeter trabalho científico</h1>
+          <p class="page-description">Preencha todos os campos obrigatórios para enviar seu trabalho. Você pode salvar um rascunho e retomar mais tarde.</p>
+        </div>
+
+        <!-- Validation Alert (Hidden by default) -->
+        <div class="alert alert-danger mb-6" id="validation-error-alert" style="display: none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span><strong>Atenção:</strong> Existem informações obrigatórias faltando ou inválidas. Por favor, verifique os campos destacados em vermelho.</span>
+        </div>
+
+        <!-- Card 01 — Extração Automática -->
+        <div class="step-card">
+          <div class="step-card-header">
+            <div class="step-number">01</div>
+            <div class="step-info">
+              <div class="step-title">Extração Automática</div>
+              <div class="step-subtitle">Opcional — Importe um arquivo .tex para preencher automaticamente</div>
+            </div>
+          </div>
+          <div class="import-row">
+            <div class="import-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="import-info">
+              <div class="import-label">Importar .TEX</div>
+              <div class="import-desc">Extraia título, resumo e autores do seu arquivo LaTeX</div>
+            </div>
+            <input type="file" id="tex-input" accept=".tex" style="display:none">
+            <button class="btn btn-primary btn-sm" id="tex-select-btn">Selecionar</button>
+          </div>
+        </div>
+
+        <!-- Card 02 — Informações do Trabalho -->
+        <div class="step-card">
+          <div class="step-card-header">
+            <div class="step-number">02</div>
+            <div class="step-info">
+              <div class="step-title">Informações do Trabalho</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="titulo">Título do Trabalho</label>
+            <input type="text" id="titulo" class="form-input" placeholder="Digite o título completo do trabalho">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resumo">Resumo</label>
+            <textarea id="resumo" class="form-textarea" placeholder="Resumo de até 230 palavras..." rows="5"></textarea>
+            <div class="char-counter" id="char-counter">0 / 230 palavras</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="categoria">Categoria</label>
+            <select id="categoria" class="form-select">
+              <option value="" disabled selected>Selecione a categoria</option>
+              <option value="pibic">PIBIC</option>
+              <option value="bic-junior">BIC Júnior</option>
+              <option value="extensao">Extensão</option>
+              <option value="ensino">Ensino</option>
+              <option value="monitoria">Monitoria</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Card 03 — Autoria -->
+        <div class="step-card">
+          <div class="step-card-header">
+            <div class="step-number">03</div>
+            <div class="step-info">
+              <div class="step-title">Autoria</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orientador">E-mail do Orientador</label>
+            <input type="email" id="orientador" class="form-input" placeholder="orientador@ufla.br">
+          </div>
+
+          <div class="coauthor-section">
+            <div class="coauthor-header">
+              <span class="coauthor-label">Coautores</span>
+              <button type="button" class="coauthor-add" id="add-coauthor">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Adicionar
+              </button>
+            </div>
+            <div id="coauthor-list">
+              <div class="coauthor-row">
+                <input type="text" class="form-input" placeholder="Nome completo">
+                <input type="email" class="form-input" placeholder="email@ufla.br">
+                <button type="button" class="coauthor-remove" title="Remover coautor">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 04 — Arquivo Final -->
+        <div class="step-card">
+          <div class="step-card-header">
+            <div class="step-number">04</div>
+            <div class="step-info">
+              <div class="step-title">Arquivo Final</div>
+              <div class="step-subtitle">Anexe o PDF do trabalho · Limite 10MB</div>
+            </div>
+          </div>
+
+          <div class="drop-zone" id="drop-zone">
+            <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div class="drop-title">Arraste seu PDF aqui</div>
+            <div class="drop-subtitle">ou clique para selecionar do computador</div>
+            <button class="btn btn-primary btn-sm" id="select-file-btn">Selecionar Arquivo</button>
+            <input type="file" id="file-input" accept=".pdf" style="display:none">
+            <div class="file-selected" id="file-selected">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+              <span id="file-name"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de Ação do Rodapé -->
+        <div class="form-footer">
+          <button class="btn btn-outline" id="draft-btn">Salvar Rascunho</button>
+          <button class="btn btn-primary" id="submit-btn">Enviar Submissão</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================
+         SECTION 2 — Histórico
+         ============================================= -->
+    <div id="historico" class="section">
+      <div class="content-area">
+
+        <div class="page-header">
+          <div class="page-overline">Submissões Concluídas</div>
+          <h1 class="page-title">Histórico de Trabalhos</h1>
+          <p class="page-description">Acompanhe todas as submissões realizadas e seus respectivos pareceres.</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+              <line x1="12" y1="12" x2="12" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">Nenhuma submissão realizada</h3>
+          <p class="empty-state-description">Você ainda não submeteu nenhum trabalho científico para este congresso. Quando enviar, você poderá acompanhar o status e o parecer dos revisores aqui.</p>
+          <button class="btn btn-primary btn-sm btn-go-submissao">NOVA SUBMISSÃO</button>
+        </div>
+
+        <!-- Submissions List (hidden by default) -->
+        <div id="submissions-list-container" style="display: none; margin-top: var(--space-6);">
+          <div class="table-container">
+            <table class="table" id="submissions-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th style="text-align: left; padding: var(--space-3) var(--space-4);">PROTOCOLO E TRABALHO</th>
+                  <th style="text-align: left; padding: var(--space-3) var(--space-4);">CATEGORIA</th>
+                  <th style="text-align: left; padding: var(--space-3) var(--space-4);">STATUS</th>
+                  <th style="text-align: left; padding: var(--space-3) var(--space-4);">ATUALIZAÇÃO</th>
+                  <th style="text-align: left; padding: var(--space-3) var(--space-4);">AÇÕES</th>
+                </tr>
+              </thead>
+              <tbody style="font-size: var(--fs-sm);">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =============================================
+         SECTION 3 — Templates
+         ============================================= -->
+    <div id="templates" class="section">
+      <div class="content-area">
+
+        <div class="page-header">
+          <div class="page-overline">Central de Modelos</div>
+          <h1 class="page-title">Templates Oficiais</h1>
+          <p class="page-description">Baixe os modelos oficiais para formatar seu trabalho conforme as normas do programa.</p>
+        </div>
+
+        <!-- Warning Alert -->
+        <div class="alert alert-warning mb-6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Atenção: os templates devem ser utilizados sem modificações estruturais. Alterações na formatação podem acarretar reprovação automática do trabalho.</span>
+        </div>
+
+        <!-- Artigos Científicos -->
+        <div class="template-section-title">Artigos Científicos</div>
+        <div class="template-grid">
+          <!-- Word Template -->
+          <div class="template-card">
+            <div class="template-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div class="template-meta">.DOCX · 412 KB</div>
+            <div class="template-name">Artigo · Word</div>
+            <button class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_artigo_word.docx">Baixar</button>
+          </div>
+          <!-- LaTeX Template -->
+          <div class="template-card">
+            <div class="template-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+                <line x1="14" y1="4" x2="10" y2="20"/>
+              </svg>
+            </div>
+            <div class="template-meta">.TEX · 186 KB</div>
+            <div class="template-name">Artigo · LaTeX</div>
+            <button class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_artigo_latex.tex">Baixar</button>
+          </div>
+        </div>
+
+        <!-- Apresentações de Slides -->
+        <div class="template-section-title">Apresentações de Slides</div>
+        <div class="template-grid">
+          <!-- PowerPoint Template -->
+          <div class="template-card">
+            <div class="template-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <div class="template-meta">.PPTX · 1.8 MB</div>
+            <div class="template-name">Slides · PowerPoint</div>
+            <button class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_slides_powerpoint.pptx">Baixar</button>
+          </div>
+          <!-- Keynote Template -->
+          <div class="template-card">
+            <div class="template-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <path d="M12 17v4"/>
+                <path d="M8 21h8"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="template-meta">.KEY · 2.1 MB</div>
+            <div class="template-name">Slides · Keynote</div>
+            <button class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_slides_keynote.key">Baixar</button>
+          </div>
+        </div>
+
+        <!-- Alerta de Lembretes de Formatação -->
+          <!-- Coloquei essas regras para o estudante não esquecer de remover o nome antes de enviar (Double Blind). -->
+        <div class="template-section-title mt-8">Lembretes de formatação</div>
+        <ul class="formatting-list">
+          <li>Corpo do texto em Times New Roman, 12 pt, espaçamento 1,5</li>
+          <li>Títulos e seções conforme estilos pré-definidos no template — não alterar.</li>
+          <li>Figuras numeradas com legenda em itálico abaixo da imagem.</li>
+          <li>Referências no padrão ABNT NBR 6023, ordenadas alfabeticamente.</li>
+        </ul>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal de Detalhes da Submissão -->
+  <div id="sub-details-modal" class="modal-backdrop" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div class="modal-content" style="background: var(--color-bg); max-width: 600px; width: 90%; border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; border: 1px solid var(--gray-200); position: relative; animation: modalFadeIn 0.3s ease;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); border-bottom: 1px solid var(--gray-200); padding-bottom: var(--space-2);">
+        <h3 id="modal-protocol-title" style="color: var(--color-primary); font-family: var(--font-family-title); font-size: var(--fs-h3); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label);">NEXUS-2026-0042</h3>
+        <button id="close-modal-btn" style="font-size: var(--fs-h1); color: var(--color-text-secondary); background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); text-align: left;">
+        <div>
+          <div style="font-family: var(--font-family-title); font-size: var(--fs-xs); color: var(--color-text-secondary); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label);">Título do Trabalho</div>
+          <div id="modal-work-title" style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--color-text); margin-top: 4px; line-height: var(--lh-normal);">...</div>
+        </div>
+        <div style="display: flex; gap: var(--space-4);">
+          <div style="flex: 1;">
+            <div style="font-family: var(--font-family-title); font-size: var(--fs-xs); color: var(--color-text-secondary); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label);">Categoria</div>
+            <div id="modal-category" style="font-size: var(--fs-sm); margin-top: 4px; font-weight: var(--fw-semibold);">...</div>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-family: var(--font-family-title); font-size: var(--fs-xs); color: var(--color-text-secondary); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label);">Orientador</div>
+            <div id="modal-advisor" style="font-size: var(--fs-sm); margin-top: 4px; font-weight: var(--fw-semibold);">...</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-family-title); font-size: var(--fs-xs); color: var(--color-text-secondary); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label);">Coautores</div>
+          <div id="modal-coauthors" style="font-size: var(--fs-sm); margin-top: 4px;">Nenhum</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-family-title); font-size: var(--fs-xs); color: var(--color-text-secondary); font-weight: var(--fw-black); text-transform: uppercase; letter-spacing: var(--ls-label); margin-bottom: var(--space-2);">Histórico de Status (Cronológico)</div>
+          <div id="modal-status-history" style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2);">
+            <!-- Status history timeline -->
+          </div>
+        </div>
+        <div id="modal-reviewer-comments-container" style="display: none; background-color: var(--blue-50); border: 1px solid var(--blue-100); border-radius: var(--radius-md); padding: var(--space-4); color: var(--blue-800);">
+          <div style="font-family: var(--font-family-title); font-weight: var(--fw-black); font-size: var(--fs-xs); margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: var(--ls-label); color: var(--blue-800);">Parecer do Revisor (Anônimo)</div>
+          <p id="modal-reviewer-comments" style="font-size: var(--fs-sm); font-style: italic; white-space: pre-wrap; line-height: var(--lh-normal); margin: 0;"></p>
+        </div>
+        
+        <div id="modal-reenvio-container" style="display: none; border-top: 1px solid var(--gray-200); padding-top: var(--space-4); margin-top: var(--space-2);">
+          <div style="background-color: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-700); padding: var(--space-3); border-radius: var(--radius-md); font-size: var(--fs-xs); margin-bottom: var(--space-3); line-height: var(--lh-normal);">
+            <strong>Ação Requerida (RF23):</strong> O parecer do revisor solicita correções. Selecione a versão corrigida do seu artigo em PDF para enviar.
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+            <input type="file" id="modal-file-input" accept=".pdf" style="display: none;">
+            <button id="modal-btn-select-file" class="btn btn-outline btn-block btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: var(--space-2);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              SELECIONAR ARQUIVO PDF
+            </button>
+            <div id="modal-file-selected-name" style="font-size: var(--fs-xs); color: var(--color-primary); font-weight: var(--fw-semibold); text-align: center; display: none; padding: 4px 0;"></div>
+            <button id="modal-btn-reenviar" class="btn btn-primary btn-block btn-sm" style="display: none;">ENVIAR VERSÃO CORRIGIDA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+
+  <script src="js/estudante.js"></script>
+</body>
+</html>

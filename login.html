@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS Corp — Login e acesso à plataforma de submissões científicas">
+  <title>Login · NEXUS</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="login-wrapper">
+
+    <!-- ========== LEFT PANEL — Green Gradient ========== -->
+    <aside class="login-left">
+
+      <!-- Logo da Plataforma -->
+      <div class="login-left-logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="logo-info">
+          <span class="logo-name">NEXUS CORP</span>
+          <span class="logo-sub">Submissões Científicas</span>
+        </span>
+      </div>
+
+      <!-- Conteúdo Principal (Hero) -->
+      <div class="login-left-content">
+        <h1 class="hero-title">Pesquisa que move o conhecimento.</h1>
+        <p class="hero-description">
+          Plataforma institucional para submissão, avaliação e publicação de trabalhos acadêmicos com revisão por pares e acompanhamento em tempo real.
+        </p>
+
+        <!-- Seção de Funcionalidades Principais -->
+        <div class="login-features">
+          <div class="login-feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="feature-label">Avaliação Double-Blind</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="feature-label">Acompanhamento em Tempo Real</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </span>
+            <span class="feature-label">Múltiplas Categorias</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé do Menu -->
+      <footer class="login-left-footer">
+        © 2026 Nexus Corp · Todos os direitos reservados.
+      </footer>
+
+    </aside>
+
+    <!-- ========== RIGHT PANEL — White ========== -->
+    <main class="login-right">
+      <div class="login-right-inner">
+
+
+        <!-- ---- Seção do Formulário de Login ---- -->
+        <section class="login-form-section">
+          <p class="section-overline">CRIAR CONTA</p>
+          <h2 class="section-title">Bem-vindo, autor.</h2>
+          <p class="section-description">
+            Preencha seus dados institucionais para acessar a plataforma de submissões científicas do congresso.
+          </p>
+
+          <form id="loginForm" novalidate>
+            <!-- Perfil de Acesso -->
+            <div class="form-group">
+              <label class="form-label">Perfil de Acesso</label>
+              <div class="profile-select-group">
+                <label class="profile-select-btn">
+                  <input type="radio" name="loginPerfil" value="estudante" checked>
+                  <span class="profile-select-text">Estudante</span>
+                </label>
+                <label class="profile-select-btn">
+                  <input type="radio" name="loginPerfil" value="professor">
+                  <span class="profile-select-text">Professor</span>
+                </label>
+                <label class="profile-select-btn">
+                  <input type="radio" name="loginPerfil" value="admin">
+                  <span class="profile-select-text">Admin</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Nome Completo -->
+            <div class="form-group">
+              <label class="form-label" for="loginNome">Nome Completo</label>
+              <input type="text" id="loginNome" class="form-input" placeholder="Maria Silva Costa" required>
+            </div>
+
+            <!-- Matrícula -->
+            <div class="form-group">
+              <label class="form-label" for="loginMatricula">Matrícula</label>
+              <input type="text" id="loginMatricula" class="form-input" placeholder="202310123" required>
+            </div>
+
+            <!-- E-mail Institucional -->
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">E-mail Institucional</label>
+              <input type="email" id="loginEmail" class="form-input" placeholder="maria.silva@estudante.ufla.br"
+                     data-validate="institutional-email" required>
+              <span class="form-hint is-error" style="display:none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Utilize seu e-mail institucional (@ufla.br ou @estudante.ufla.br)
+              </span>
+            </div>
+
+            <!-- Senha -->
+            <div class="form-group">
+              <label class="form-label" for="loginSenha">Senha</label>
+              <div class="password-wrapper">
+                <input type="password" id="loginSenha" class="form-input" placeholder="Mínimo 6 caracteres" required>
+                <button type="button" class="password-toggle" aria-label="Mostrar senha">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              LOGIN
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- ---- Acesso Rápido a Downloads ---- -->
+        <!-- O usuário pode baixar os modelos aqui mesmo antes de criar a conta. -->
+        <section class="downloads-section">
+          <p class="section-overline">DOWNLOADS RÁPIDOS</p>
+          <h3 class="section-title">Templates e Modelos</h3>
+          <p class="section-description">
+            Baixe os modelos oficiais de formatação antes de preparar sua submissão.
+          </p>
+
+          <div class="downloads-grid">
+
+            <!-- Template 1 -->
+            <div class="download-card">
+              <div class="download-card-top">
+                <div class="download-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <span class="download-card-meta">.DOCX · 245 KB</span>
+              </div>
+              <p class="download-card-name">Template Artigo Completo</p>
+              <a href="#" class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_artigo_word.docx">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                BAIXAR
+              </a>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="download-card">
+              <div class="download-card-top">
+                <div class="download-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <span class="download-card-meta">.DOCX · 198 KB</span>
+              </div>
+              <p class="download-card-name">Template Resumo Expandido</p>
+              <a href="#" class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_resumo_expandido_word.docx">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                BAIXAR
+              </a>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="download-card">
+              <div class="download-card-top">
+                <div class="download-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <span class="download-card-meta">.PDF · 312 KB</span>
+              </div>
+              <p class="download-card-name">Normas de Formatação</p>
+              <a href="#" class="btn btn-primary btn-sm btn-baixar-doc" data-filename="normas_formatacao_nexus.pdf">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                BAIXAR
+              </a>
+            </div>
+
+            <!-- Template 4 -->
+            <div class="download-card">
+              <div class="download-card-top">
+                <div class="download-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                  </svg>
+                </div>
+                <span class="download-card-meta">.PPTX · 1.2 MB</span>
+              </div>
+              <p class="download-card-name">Template Apresentação</p>
+              <a href="#" class="btn btn-primary btn-sm btn-baixar-doc" data-filename="template_slides_powerpoint.pptx">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                BAIXAR
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

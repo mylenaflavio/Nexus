@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS · Painel do Revisor</title>
+  <link rel="stylesheet" href="css/revisor.css">
+</head>
+<body>
+
+  <!-- ============ BARRA LATERAL (MENU) ============ -->
+  <!-- Aqui eu construí a barra de navegação esquerda, onde o revisor acessa o painel, formulários e arquivo. -->
+  <aside class="sidebar">
+    <!-- Logo da Plataforma -->
+    <a href="#" class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">NEXUS</div>
+        <div class="logo-sub">Submissões</div>
+      </div>
+    </a>
+
+
+
+    <!-- Links de Navegação Principal -->
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="atribuicoes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        Atribuições
+      </button>
+      <button class="nav-item" data-section="formularios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Formulários
+      </button>
+      <button class="nav-item" data-section="arquivo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        Arquivo
+      </button>
+    </nav>
+
+    <!-- Rodapé do Menu (Botão de Sair) -->
+    <div class="sidebar-footer">
+      <a href="#" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ============ ÁREA DE CONTEÚDO PRINCIPAL ============ -->
+  <!-- Toda a parte direita da tela carrega aqui de forma dinâmica conforme o menu selecionado. -->
+  <main class="main-content">
+
+    <!-- ---- Barra Superior (Top Bar) ---- -->
+      <!-- Coloquei o perfil do revisor e o botão de notificações aqui em cima. -->
+    <header class="top-bar">
+      <span class="top-bar-title">PAINEL DO REVISOR</span>
+      <div class="user-info">
+        <div class="user-details">
+          <div class="user-name">Prof. Dr. R. Almeida</div>
+          <div class="user-meta">DCC · UFLA</div>
+        </div>
+        <div class="user-avatar">RA</div>
+      </div>
+    </header>
+
+    <!-- =======================================
+         SECTION 1 — ATRIBUIÇÕES (DEFAULT ACTIVE)
+         ======================================= -->
+    <div id="atribuicoes" class="section active">
+      <div class="content-area">
+        <!-- Cabeçalho da Página -->
+        <div class="page-header">
+          <div class="page-overline">DASHBOARD DE ATRIBUIÇÕES</div>
+          <h1 class="page-title">Trabalhos para Avaliação</h1>
+          <p class="page-subtitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Modo Double-Blind ativo · identidade dos autores ocultada em todas as rodadas.
+          </p>
+        </div>
+
+        <!-- Cartões de Estatísticas -->
+          <!-- Desenhei esses cartões para dar um resumo rápido do progresso do revisor (trabalhos atribuídos, pendentes, etc). -->
+        <div class="stats-grid">
+          <!-- 1 – Atribuídos -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">ATRIBUÍDOS</div>
+              <div class="stat-value">0</div>
+            </div>
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            </div>
+          </div>
+          <!-- 2 – Pendentes -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">PENDENTES</div>
+              <div class="stat-value amber">0</div>
+            </div>
+            <div class="stat-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <!-- 3 – Avaliados -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">AVALIADOS</div>
+              <div class="stat-value">0</div>
+            </div>
+            <div class="stat-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </div>
+          </div>
+          <!-- 4 – Prazo Crítico -->
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">PRAZO CRÍTICO</div>
+              <div class="stat-value red">-</div>
+            </div>
+            <div class="stat-icon red">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Trabalhos (Tabela Principal) -->
+        <div class="work-list-header">
+          <h3>Trabalhos Atribuídos</h3>
+          <span class="sort-label">ORDENADOS POR PRAZO</span>
+        </div>
+
+        <!-- Estado Vazio (Caso não haja trabalhos) -->
+        <div id="revisor-empty-state" class="empty-state">
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">Nenhum trabalho atribuído</h3>
+          <p class="empty-state-description">Você não possui trabalhos pendentes para avaliação no momento. Assim que a comissão organizadora distribuir novas submissões, elas aparecerão listadas aqui.</p>
+        </div>
+
+        <!-- Lista Dinâmica de Atribuições -->
+            <!-- O Javascript injeta as linhas da tabela de trabalhos exatamente aqui. -->
+        <div id="revisor-work-list" class="work-cards" style="display: none;">
+          <!-- O conteúdo dinâmico é populado aqui pelo Javascript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================
+         SECTION 2 — AVALIAÇÃO
+         ======================================= -->
+    <div id="avaliacao" class="section">
+      <!-- Cabeçalho Secundário (Ações de voltar e Identificação do Trabalho) -->
+      <div class="avaliacao-subheader">
+        <button class="back-btn" id="backToAtribuicoes">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          VOLTAR ÀS ATRIBUIÇÕES
+        </button>
+        <span class="sub-id">S-2026-0142 · PIBIC · Prazo: 08 mai 2025</span>
+        <span class="auto-save">
+          <span class="dot"></span>
+          SALVAMENTO AUTOMÁTICO ATIVO
+        </span>
+      </div>
+
+      <!-- Alerta de Revisão Duplo-Cega -->
+        <!-- Adicionei este banner para lembrar constantemente o revisor sobre o sigilo do processo. -->
+      <div class="double-blind-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        MODO DOUBLE-BLIND ATIVADO · Identificação de autores e orientador oculta
+      </div>
+
+      <!-- Layout de Duas Colunas (PDF à esquerda, Formulário à direita) -->
+      <div class="avaliacao-layout">
+        <!-- Left — PDF Viewer -->
+        <div class="pdf-viewer">
+          <svg class="pdf-viewer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <div class="pdf-viewer-filename">TRABALHO_V2.PDF</div>
+          <div class="pdf-viewer-description">Visualizador de PDF embutido · 12 páginas</div>
+          <div class="pdf-progress-bar">
+            <div class="pdf-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Right — Review Panel -->
+        <div class="review-panel">
+          <!-- Abas de Navegação (Avaliação / Histórico) -->
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-avaliacao">AVALIAÇÃO ATUAL</button>
+            <button class="tab-btn" data-tab="tab-historico">HISTÓRICO DE RODADAS</button>
+          </div>
+
+          <!-- Aba 1: Preenchimento da Avaliação Atual -->
+          <div id="tab-avaliacao" class="tab-content active">
+            <div class="review-panel-body">
+              <div class="review-section-overline">PARECER TÉCNICO</div>
+              <div class="review-section-title">Avaliação · Rodada 02</div>
+
+              <!-- Seletor de Parecer Final (Aprovado, Reprovado, etc) -->
+              <div class="form-group">
+                <label class="form-label" for="resultadoFinal">RESULTADO FINAL</label>
+                <select class="form-select" id="resultadoFinal">
+                  <option value="">Selecione o resultado</option>
+                  <option value="Aprovado">Aprovado</option>
+                  <option value="Aprovado com Correções">Aprovado com Correções</option>
+                  <option value="Correções Necessárias">Correções Necessárias</option>
+                  <option value="Reprovado">Reprovado</option>
+                  <option value="Desclassificado">Desclassificado</option>
+                </select>
+              </div>
+
+              <!-- Os critérios específicos (notas) são injetados aqui pelo Javascript de acordo com a categoria do trabalho. -->
+              <div id="dynamic-criteria-container"></div>
+
+              <!-- Caixa de Texto para o Parecer/Comentários -->
+              <div class="form-group">
+                <label class="form-label" for="parecerTexto">COMENTÁRIOS E CORREÇÕES</label>
+                <textarea class="form-textarea" id="parecerTexto" rows="8" placeholder="Descreva os pontos fortes, fragilidades e sugestões de correção para o trabalho avaliado..."></textarea>
+                <div class="char-counter" id="charCounter">0 / 1000 min.</div>
+              </div>
+
+              <!-- Alerta de Responsabilidade -->
+              <div class="alert alert-warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Após o envio definitivo, o parecer não poderá ser editado nem revertido.</span>
+              </div>
+
+              <!-- Botões de Ação (Salvar Rascunho / Enviar Avaliação) -->
+              <div class="review-actions mt-6">
+                <button class="btn btn-outline" id="btnSalvarRascunho">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  SALVAR RASCUNHO
+                </button>
+                <button class="btn btn-primary" id="btnEnviarParecer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  ENVIAR PARECER DEFINITIVO
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aba 2: Histórico de Rodadas Anteriores -->
+            <!-- Criei esta aba para o revisor consultar o que foi dito nas avaliações passadas. -->
+          <div id="tab-historico" class="tab-content">
+            <div class="empty-state" style="border: none; padding: var(--space-6) var(--space-4); margin: 0; background: transparent;">
+              <div class="empty-state-icon" style="width: 48px; height: 48px; margin-bottom: var(--space-3); background: var(--gray-100);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px;">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h4 class="empty-state-title" style="font-size: var(--fs-sm); margin-bottom: 4px;">Sem rodadas anteriores</h4>
+              <p class="empty-state-description" style="font-size: var(--fs-xs); max-width: 280px; margin-bottom: 0; line-height: var(--lh-normal);">Este trabalho está em sua primeira rodada de avaliação. Pareceres passados aparecerão aqui quando novas versões forem submetidas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================
+         SEÇÃO 3 — BIBLIOTECA DE FORMULÁRIOS
+         ======================================= -->
+    <!-- Esta área exibe os modelos oficias de avaliação com as cores do QuadCode. -->
+    <div id="formularios" class="section">
+      <div class="content-area">
+        <!-- Cabeçalho da Página -->
+        <div class="page-header">
+          <div class="page-overline">BIBLIOTECA DE FORMULÁRIOS</div>
+          <h1 class="page-title">Modelos de Avaliação</h1>
+          <p class="page-description">Utilize os formulários padronizados abaixo como referência para cada modalidade de submissão. Cada modelo contém critérios específicos definidos pela comissão avaliadora.</p>
+        </div>
+
+        <!-- Grade dos Cartões de Formulários -->
+        <!-- Utilizei CSS Grid para deixar os cartões responsivos e alinhados perfeitamente. -->
+        <div class="template-grid" style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4);">
+          <div class="template-card" style="border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: white; display: flex; flex-direction: column;">
+            <div style="background: var(--color-primary); color: white; padding: 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="background: rgba(0,0,0,0.15); border-radius: var(--radius-md); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 10px; opacity: 0.8; letter-spacing: 1px; margin-bottom: 2px;">PESQUISA</div>
+                <div style="font-weight: bold; font-family: var(--font-family-title); font-size: 15px;">Formulário · Pesquisa (PIBIC)</div>
+              </div>
+            </div>
+            <div style="padding: 24px; flex-grow: 1;">
+              <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 16px; font-weight: bold; letter-spacing: 0.5px;">PRINCIPAIS CRITÉRIOS</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Clareza e originalidade do problema</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Rigor metodológico</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Consistência dos resultados</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Aderência ao referencial teórico</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Qualidade da redação científica</li>
+              </ul>
+            </div>
+            <div style="padding: 16px 24px 24px; border-top: none;">
+              <button class="btn btn-primary" id="btn-form-pesquisa" style="width: 100%; background: var(--color-primary); border-color: var(--color-primary);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                VISUALIZAR MODELO
+              </button>
+            </div>
+          </div>
+          
+          <div class="template-card" style="border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: white; display: flex; flex-direction: column;">
+            <div style="background: var(--color-secondary); color: white; padding: 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="background: rgba(0,0,0,0.15); border-radius: var(--radius-md); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 10px; opacity: 0.8; letter-spacing: 1px; margin-bottom: 2px;">EXTENSÃO</div>
+                <div style="font-weight: bold; font-family: var(--font-family-title); font-size: 15px;">Formulário · Extensão</div>
+              </div>
+            </div>
+            <div style="padding: 24px; flex-grow: 1;">
+              <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 16px; font-weight: bold; letter-spacing: 0.5px;">PRINCIPAIS CRITÉRIOS</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Impacto social mensurável</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Articulação universidade-comunidade</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Pertinência territorial</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Indicadores de continuidade</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-secondary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Participação ativa dos beneficiários</li>
+              </ul>
+            </div>
+            <div style="padding: 16px 24px 24px; border-top: none;">
+              <button class="btn btn-primary" id="btn-form-extensao" style="width: 100%; background: var(--color-secondary); border-color: var(--color-secondary);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                VISUALIZAR MODELO
+              </button>
+            </div>
+          </div>
+
+          <div class="template-card" style="border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: white; display: flex; flex-direction: column;">
+            <div style="background: var(--color-tertiary); color: white; padding: 16px; display: flex; align-items: center; gap: 12px;">
+              <div style="background: rgba(0,0,0,0.15); border-radius: var(--radius-md); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+              </div>
+              <div>
+                <div style="font-size: 10px; opacity: 0.8; letter-spacing: 1px; margin-bottom: 2px;">ENSINO</div>
+                <div style="font-weight: bold; font-family: var(--font-family-title); font-size: 15px;">Formulário · Ensino</div>
+              </div>
+            </div>
+            <div style="padding: 24px; flex-grow: 1;">
+              <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 16px; font-weight: bold; letter-spacing: 0.5px;">PRINCIPAIS CRITÉRIOS</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Inovação didática</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Alinhamento curricular</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Avaliação de aprendizagem</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Replicabilidade da prática</li>
+                <li style="display: flex; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-tertiary)" stroke-width="2" style="flex-shrink:0"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Engajamento discente</li>
+              </ul>
+            </div>
+            <div style="padding: 16px 24px 24px; border-top: none;">
+              <button class="btn btn-primary" id="btn-form-ensino" style="width: 100%; background: var(--color-tertiary); border-color: var(--color-tertiary);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                VISUALIZAR MODELO
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================
+         SEÇÃO 4 — ARQUIVO DE AVALIAÇÕES
+         ======================================= -->
+    <div id="arquivo" class="section">
+      <div class="content-area">
+        <!-- Cabeçalho da Página -->
+        <div class="page-header">
+          <div class="page-overline">CENTRO DE RECURSOS</div>
+          <h1 class="page-title">Arquivo de Documentos</h1>
+          <p class="page-description">Documentação de apoio à avaliação técnica e científica.</p>
+        </div>
+
+        <!-- Tabela de Histórico do Arquivo -->
+        <div style="background: white; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; margin-top: 24px;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--color-border); background: var(--gray-50); font-size: 10px; color: var(--color-text-secondary); letter-spacing: 1px; font-weight: bold;">
+                <th style="padding: 16px;">DOCUMENTO</th>
+                <th style="padding: 16px;">CATEGORIA</th>
+                <th style="padding: 16px;">TAMANHO</th>
+                <th style="padding: 16px; text-align: right;">AÇÃO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+                  <div style="background: var(--gray-100); color: var(--nexus-verde-primario); padding: 8px; border-radius: 4px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 14px; font-family: var(--font-family-title);">Edital do Congresso NEXUS 2026</div>
+                    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">Documento oficial com cronograma, modalidades, critérios de submissão e composição da banca.</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;"><span class="badge" style="background: #E8EAF6; color: #3949AB; font-weight: bold;">EDITAL</span></td>
+                <td style="padding: 16px; font-size: 12px; color: var(--color-text-secondary);">PDF · 2.4 MB</td>
+                <td style="padding: 16px; text-align: right;">
+                  <button id="btn-arq-edital" class="btn btn-primary btn-sm" style="background: var(--nexus-verde-primario); border-color: var(--nexus-verde-primario);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    BAIXAR
+                  </button>
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+                  <div style="background: var(--gray-100); color: var(--nexus-verde-primario); padding: 8px; border-radius: 4px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 14px; font-family: var(--font-family-title);">Manual do Revisor — Edição 2026</div>
+                    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">Orientações detalhadas para a condução da avaliação Double-Blind, gestão de prazos e elaboração de pareceres.</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;"><span class="badge" style="background: #E8EAF6; color: #3949AB; font-weight: bold;">MANUAL</span></td>
+                <td style="padding: 16px; font-size: 12px; color: var(--color-text-secondary);">PDF · 1.1 MB</td>
+                <td style="padding: 16px; text-align: right;">
+                  <button id="btn-arq-manual" class="btn btn-primary btn-sm" style="background: var(--nexus-verde-primario); border-color: var(--nexus-verde-primario);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    BAIXAR
+                  </button>
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+                  <div style="background: var(--gray-100); color: var(--nexus-verde-primario); padding: 8px; border-radius: 4px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 14px; font-family: var(--font-family-title);">Diretrizes Técnicas de Formatação</div>
+                    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">Especificações de margens, tipografia, citações e referências aplicáveis a todos os trabalhos submetidos.</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;"><span class="badge" style="background: #E8EAF6; color: #3949AB; font-weight: bold;">DIRETRIZ</span></td>
+                <td style="padding: 16px; font-size: 12px; color: var(--color-text-secondary);">PDF · 780 KB</td>
+                <td style="padding: 16px; text-align: right;">
+                  <button id="btn-arq-diretrizes" class="btn btn-primary btn-sm" style="background: var(--nexus-verde-primario); border-color: var(--nexus-verde-primario);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    BAIXAR
+                  </button>
+                </td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--color-border);">
+                <td style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+                  <div style="background: var(--gray-100); color: var(--nexus-verde-primario); padding: 8px; border-radius: 4px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 14px; font-family: var(--font-family-title);">Código de Ética para Avaliadores</div>
+                    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">Princípios de confidencialidade, conflito de interesse e conduta esperada durante o processo avaliativo.</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;"><span class="badge" style="background: #E8EAF6; color: #3949AB; font-weight: bold;">CÓDIGO</span></td>
+                <td style="padding: 16px; font-size: 12px; color: var(--color-text-secondary);">PDF · 420 KB</td>
+                <td style="padding: 16px; text-align: right;">
+                  <button id="btn-arq-etica" class="btn btn-primary btn-sm" style="background: var(--nexus-verde-primario); border-color: var(--nexus-verde-primario);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    BAIXAR
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+                  <div style="background: var(--gray-100); color: var(--nexus-verde-primario); padding: 8px; border-radius: 4px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  </div>
+                  <div>
+                    <div style="font-weight: 600; font-size: 14px; font-family: var(--font-family-title);">Modelo Editável de Parecer Consolidado</div>
+                    <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 2px;">Documento de referência para revisores que desejam estruturar pareceres extensos antes da submissão final.</div>
+                  </div>
+                </td>
+                <td style="padding: 16px;"><span class="badge" style="background: #E8EAF6; color: #3949AB; font-weight: bold;">MANUAL</span></td>
+                <td style="padding: 16px; font-size: 12px; color: var(--color-text-secondary);">DOCX · 96 KB</td>
+                <td style="padding: 16px; text-align: right;">
+                  <button id="btn-arq-modelo" class="btn btn-primary btn-sm" style="background: var(--nexus-verde-primario); border-color: var(--nexus-verde-primario);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    BAIXAR
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/revisor.js"></script>
+</body>
+</html>

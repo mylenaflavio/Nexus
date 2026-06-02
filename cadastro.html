@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS Corp — Cadastro de Autor para submissões científicas">
+  <title>Cadastro · NEXUS</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO (HEADER) ========== -->
+  <!-- Cabeçalho limpo focado apenas no logotipo para manter a imersão na tela. -->
+  <header class="auth-header">
+    <a href="index.html" class="auth-header-logo">
+      <span class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </span>
+      <span class="logo-text">NEXUS CORP</span>
+    </a>
+    <a href="index.html" class="auth-header-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"/>
+        <path d="M12 19l-7-7 7-7"/>
+      </svg>
+      VOLTAR
+    </a>
+  </header>
+
+  <!-- ========== CORPO DO FORMULÁRIO ========== -->
+  <!-- Formulário estruturado em grid para facilitar o preenchimento de dados de cadastro. -->
+  <main class="cadastro-wrapper">
+    <div class="cadastro-card">
+
+      <div id="cadastroFormHeader">
+        <p class="card-overline">CADASTRO DE AUTOR</p>
+        <h1 class="card-title">Criar conta institucional.</h1>
+        <p class="card-description">
+          Informe seus dados acadêmicos para iniciar submissões no congresso.
+        </p>
+      </div>
+
+      <!-- Email Confirmation Screen (Hidden by default) -->
+      <div id="emailConfirmCard" style="display: none; text-align: center; padding: var(--space-4) 0;">
+        <div style="width: 64px; height: 64px; background-color: var(--green-50); color: var(--green-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h2 class="card-title" style="font-size: var(--fs-h3); margin-bottom: var(--space-2);">Confirme seu E-mail</h2>
+        <p class="card-description" style="margin-bottom: var(--space-6);">
+          Enviamos um link de ativação de conta para <strong id="confirmEmailAddress">estudante@estudante.ufla.br</strong>.<br>
+          Acesse seu e-mail institucional para ativar sua conta e liberar o acesso.
+        </p>
+        
+        <div style="background-color: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-700); padding: var(--space-3); border-radius: var(--radius-md); font-size: var(--fs-xs); margin-bottom: var(--space-6); text-align: left; line-height: var(--lh-normal);">
+          <strong>Nota de Simulação (Protótipo):</strong> Conforme os requisitos RF04 e RF05 da ERS, você pode simular a ativação da conta clicando no botão abaixo.
+        </div>
+        
+        <button id="btnSimulateActivate" class="btn btn-primary btn-block btn-lg" type="button">
+          ATIVAR CONTA (SIMULAÇÃO)
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="cadastroForm" novalidate>
+
+        <!-- Nome Completo -->
+        <div class="form-group">
+          <label class="form-label" for="nome">Nome Completo</label>
+          <input type="text" id="nome" class="form-input" placeholder="Maria Silva Costa" required>
+        </div>
+
+        <!-- Matrícula + Período -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="matricula">Matrícula</label>
+            <input type="text" id="matricula" class="form-input" placeholder="202310123" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="periodo">Período</label>
+            <select id="periodo" class="form-select" required>
+              <option value="">Selecione</option>
+              <option value="1">1º Período</option>
+              <option value="2">2º Período</option>
+              <option value="3">3º Período</option>
+              <option value="4">4º Período</option>
+              <option value="5">5º Período</option>
+              <option value="6">6º Período</option>
+              <option value="7">7º Período</option>
+              <option value="8">8º Período</option>
+              <option value="9">9º Período</option>
+              <option value="10">10º Período</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- E-mail Institucional -->
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail Institucional</label>
+          <input type="email" id="email" class="form-input" placeholder="maria.silva@gmail.com"
+                 data-validate="institutional-email" required>
+          <span class="form-hint is-error" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            Utilize seu e-mail institucional (@ufla.br ou @estudante.ufla.br)
+          </span>
+        </div>
+
+        <!-- Curso -->
+        <div class="form-group">
+          <label class="form-label" for="curso">Curso</label>
+          <select id="curso" class="form-select" required>
+            <option value="">Selecione seu curso</option>
+            <option value="cc">Ciência da Computação</option>
+            <option value="si">Sistemas de Informação</option>
+            <option value="eng-comp">Engenharia de Computação</option>
+            <option value="eng-soft">Engenharia de Software</option>
+            <option value="eng-civil">Engenharia Civil</option>
+            <option value="eng-mec">Engenharia Mecânica</option>
+            <option value="eng-amb">Engenharia Ambiental</option>
+            <option value="adm">Administração</option>
+            <option value="mat">Matemática</option>
+            <option value="fis">Física</option>
+          </select>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          CRIAR CONTA
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+
+      <p class="cadastro-footer">
+        Já possui conta? <a href="login.html">Entrar</a>
+      </p>
+
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

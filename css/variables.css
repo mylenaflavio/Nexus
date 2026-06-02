@@ -1,0 +1,191 @@
+/* ============================================
+   QuadCode Design System — Variables
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- QuadCode Colors ---- */
+  
+  /* Primary (Blue) */
+  --qc-blue: #2563EB;
+  --qc-blue-hover: #1D4ED8;
+  
+  /* Secondary (Purple) */
+  --qc-purple: #7C3AED;
+  --qc-purple-hover: #6D28D9;
+  
+  /* Tertiary / Info (Cyan) */
+  --qc-cyan: #06B6D4;
+  --qc-cyan-hover: #0891B2;
+
+  /* Neutrals */
+  --qc-white: oklch(1 0 0);
+  --qc-gray-light: oklch(0.98 0.001 286.375);
+  --qc-gray-medium: oklch(0.92 0.004 286.32);
+  --qc-gray-dark: oklch(0.552 0.016 285.938);
+  --qc-black: oklch(0.235 0.015 65);
+
+  /* ---- Legacy Semantic Scales (Preserved for compatibility) ---- */
+  --green-50:  #E8F5E9;
+  --green-100: #C8E6C9;
+  --green-200: #A5D6A7;
+  --green-300: #81C784;
+  --green-400: #66BB6A;
+  --green-500: #4CAF50;
+  --green-600: #43A047;
+  --green-700: #388E3C;
+  --green-800: #2E7D32;
+  --green-900: #1B5E20;
+
+  --navy-50:  #E8EAF6;
+  --navy-100: #C5CAE9;
+  --navy-700: #303F9F;
+  --navy-800: #283593;
+  --navy-900: #1A237E;
+  --navy-950: #0D1547;
+
+  --red-50:  #FFEBEE;
+  --red-100: #FFCDD2;
+  --red-500: #F44336;
+  --red-600: #E53935;
+  --red-700: #D32F2F;
+  --red-800: #C62828;
+
+  --amber-50:  #FFF8E1;
+  --amber-100: #FFECB3;
+  --amber-200: #FFE082;
+  --amber-400: #FFCA28;
+  --amber-600: #F9A825;
+  --amber-700: #F57F17;
+
+  --blue-50:  #E3F2FD;
+  --blue-100: #BBDEFB;
+  --blue-500: #2196F3;
+  --blue-600: #1E88E5;
+  --blue-700: #1976D2;
+
+  --gray-25:  #FCFCFC;
+  --gray-50:  #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #EEEEEE;
+  --gray-300: #E0E0E0;
+  --gray-400: #BDBDBD;
+  --gray-500: #9E9E9E;
+  --gray-600: #757575;
+  --gray-700: #616161;
+  --gray-800: #424242;
+  --gray-900: #212121;
+  --white: #FFFFFF;
+
+  /* ---- Legacy NEXUS Identity mapped to QuadCode ---- */
+  --nexus-verde-primario: var(--color-primary);
+  --nexus-verde-secundario: var(--color-secondary);
+  --nexus-azul-escuro: var(--qc-black);
+  --nexus-azul-claro: var(--color-tertiary);
+  --nexus-carvao: var(--color-text);
+
+  /* Preserved semantic colors (Success/Danger/Warning) for system usage */
+  --color-success: #10B981; /* Emerald 500 */
+  --color-danger: #EF4444; /* Red 500 */
+  --color-warning: #F59E0B; /* Amber 500 */
+
+  /* ---- Semantic Application Colors ---- */
+  --color-primary: var(--qc-blue);
+  --color-primary-hover: var(--qc-blue-hover);
+  
+  --color-secondary: var(--qc-purple);
+  --color-secondary-hover: var(--qc-purple-hover);
+
+  --color-tertiary: var(--qc-cyan);
+  --color-tertiary-hover: var(--qc-cyan-hover);
+
+  --color-info: var(--qc-cyan);
+
+  --color-bg: var(--qc-gray-light);
+  --color-bg-card: var(--qc-white);
+  --color-bg-sidebar: var(--qc-white);
+  
+  --color-border: var(--qc-gray-medium);
+  --color-border-light: oklch(0.95 0.002 286); /* Slightly lighter gray for subtle dividers */
+
+  --color-text: var(--qc-black);
+  --color-text-secondary: var(--qc-gray-dark);
+  --color-text-muted: var(--qc-gray-dark);
+  --color-text-inverse: var(--qc-white);
+
+  /* ---- Typography ---- */
+  --font-family: 'Inter', sans-serif;
+  --font-family-title: 'Inter', sans-serif;
+
+  --fs-h1: 48px;
+  --fs-h2: 36px;
+  --fs-h3: 28px;
+  --fs-h4: 20px;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-caption: 12px;
+  
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+
+  /* ---- QuadCode Spacing ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Mapping old legacy variables to the new ones to avoid breaking existing code where possible */
+  --space-1: var(--space-xs);
+  --space-2: var(--space-sm);
+  --space-3: 12px; /* Legacy fallback */
+  --space-4: var(--space-md);
+  --space-5: 20px; /* Legacy fallback */
+  --space-6: var(--space-lg);
+  --space-8: var(--space-xl);
+  --space-10: 40px; /* Legacy fallback */
+  --space-12: var(--space-2xl);
+  --space-16: 64px; /* Legacy fallback */
+  --space-20: 80px; /* Legacy fallback */
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px; /* Legacy fallback */
+  --radius-full: 9999px;
+
+  /* ---- QuadCode Shadows ---- */
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.16);
+
+  /* Legacy shadow mappings */
+  --shadow-sm: var(--shadow-1);
+  --shadow-md: var(--shadow-1);
+  --shadow-lg: var(--shadow-2);
+  --shadow-xl: var(--shadow-3);
+
+  /* ---- QuadCode Animations ---- */
+  --transition-fast: 150ms;
+  --transition-normal: 300ms;
+  --transition-slow: 500ms;
+  
+  --ease-in: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-default: var(--transition-normal) var(--ease-default);
+
+  /* ---- Layout ---- */
+  --sidebar-width: 260px; /* Modernized to match better typography */
+  --header-height: 64px;
+  --max-content-width: 1280px;
+}
